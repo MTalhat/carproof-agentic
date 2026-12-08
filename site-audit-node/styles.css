@@ -1,0 +1,45 @@
+:root {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --ink: #0f172a;
+  --muted: #475569;
+  --border: #cbd5e1;
+  --primary: #163a5f;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+.container { max-width: 980px; margin: 28px auto; padding: 0 20px; display: flex; flex-direction: column; gap: 18px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+.hero-card { border-top: 4px solid var(--primary); }
+.eyebrow { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary); font-weight: 700; }
+h1, h2 { margin: 0 0 10px; }
+.meta-line { font-size: 13px; color: var(--muted); }
+.vin-form { display: flex; gap: 10px; flex-wrap: wrap; }
+.vin-form input { flex: 1 1 280px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-family: ui-monospace, monospace; }
+.vin-form button { background: var(--primary); color: #fff; border: none; border-radius: 8px; padding: 10px 16px; font-weight: 600; cursor: pointer; }
+.json-out { margin: 12px 0 0; background: #0f172a; color: #e2e8f0; border-radius: 8px; padding: 14px; max-height: 300px; overflow: auto; font-size: 12px; }
+
+.assistant-note { font-size: 13px; color: var(--muted); }
+#agent-app {
+  --ns-font: system-ui, sans-serif;
+  --ns-bg: #ffffff;
+  --ns-fg: #0f172a;
+  --ns-primary: #163a5f;
+  --ns-accent: #163a5f;
+  --ns-border: #cbd5e1;
+  --ns-panelbg: #ffffff;
+  --ns-msgbg: #f1f5f9;
+  --ns-muted: #475569;
+}
+.assistant-panels { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 16px; margin-top: 16px; }
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 560px; }
+#agent-app .ns-chat { background: var(--ns-bg); }
+#agent-app button { margin: 0; }
+#agent-app .ns-msg { overflow-wrap: break-word; }
+
+@media (max-width: 760px) {
+  .assistant-panels { grid-template-columns: 1fr; }
+}
+

@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "carproof_audit_node",
+  "front_man": "vin_audit_specialist",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

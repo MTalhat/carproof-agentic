@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "carproof_audit_node",
+      "front_man": "vin_audit_specialist",
+      "aliases": [
+        "carproof_audit_node",
+        "vin_audit_specialist"
+      ],
+      "url": "carproof_audit_node"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

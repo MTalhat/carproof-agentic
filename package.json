@@ -1,0 +1,16 @@
+{
+  "name": "carproof-agentic",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "CarProof Open Auditor — Two-origin Open Agentic Web vehicle concierge & NHTSA verification utility with ProvenanceGuard.",
+  "scripts": {
+    "sync": "node tools/sync_shared.mjs",
+    "link:local": "node tools/link_origins.mjs --local",
+    "link:prod": "node tools/link_origins.mjs",
+    "start:concierge": "node tools/serve_site.mjs site-concierge --port 8080 --open-as 127.0.0.1",
+    "start:audit": "node tools/serve_site.mjs site-audit-node --port 8081 --open-as localhost",
+    "test": "node --test \"site-concierge/tests/*.test.mjs\" \"site-audit-node/tests/*.test.mjs\"",
+    "check:partner": "node tools/check_partner.mjs http://localhost:8081/carproof_audit_node --origin http://127.0.0.1:8080"
+  }
+}

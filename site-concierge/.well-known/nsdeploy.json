@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "carproof_concierge",
+      "front_man": "concierge_assistant",
+      "aliases": [
+        "carproof_concierge",
+        "concierge_assistant"
+      ],
+      "url": "carproof_concierge"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

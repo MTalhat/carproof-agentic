@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CarProof Buyer Concierge — Cross-Origin Open Agentic Web Auditor</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="module" src="./script.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="container hero-inner">
+      <div>
+        <p class="eyebrow">Open Agentic Web · Two-Origin Composition · Zero-Backend Browser Execution</p>
+        <h1>CarProof Buyer Concierge</h1>
+        <p class="hero-sub">
+          Browse real-VIN listings, upload a VIN barcode image or paste any 17-character VIN, and watch this concierge delegate live NHTSA verification across origins to the independent CarProof NHTSA Audit Node.
+        </p>
+      </div>
+      <div class="hero-badges">
+        <span class="pill">Cross-Origin Bridge</span>
+        <span class="pill">ProvenanceGuard</span>
+        <span class="pill">Offline localStorage Cache</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="utility-panel" aria-label="Open VIN, Photo Scan, and Peer Agent Bar">
+      <form id="open-input-form" class="open-bar">
+        <label for="open-input" class="sr-only">Paste a 17-character VIN, raw listing text, or peer agentic website URL</label>
+        <input
+          id="open-input"
+          type="text"
+          placeholder="Paste any 17-char VIN (e.g. WA1FVAF13MD011794), listing text, or peer https:// URL..."
+        />
+        <input id="vin-photo-input" type="file" accept="image/*" hidden />
+        <button id="vin-photo-btn" type="button" class="btn-secondary">Add / Upload Picture</button>
+        <button type="submit" class="btn-primary">Verify / Inspect</button>
+      </form>
+      <div class="demo-chips" role="group" aria-label="One-click judge scenarios">
+        <span class="chips-label">1-Click Live Scenarios:</span>
+        <button id="demo-chip-1" type="button" class="chip-btn">Audit AWD SUVs &le; $22k</button>
+        <button id="demo-chip-2" type="button" class="chip-btn">Catch CR-V Trim/Drive Trap</button>
+        <button id="demo-chip-3" type="button" class="chip-btn">Inspect Partner Audit Node</button>
+      </div>
+      <p id="open-input-feedback" class="feedback-line" role="status">
+        Ready. Select a card below, upload a VIN barcode photo, or paste any VIN / peer URL above.
+      </p>
+    </section>
+
+    <div class="workspace-layout">
+      <section class="showcase-col" aria-labelledby="showcase-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="showcase-heading">Real-VIN Showcase Inventory</h2>
+            <p id="showcase-count" class="muted">61 of 61 vehicles</p>
+          </div>
+          <div class="filters-row">
+            <select id="filter-body-style" aria-label="Body style">
+              <option value="">All Types</option>
+              <option value="SUV">SUV</option>
+              <option value="Sedan">Sedan</option>
+              <option value="Coupe">Coupe</option>
+              <option value="Truck">Truck</option>
+              <option value="Hatchback">Hatchback</option>
+            </select>
+            <select id="filter-max-price" aria-label="Maximum price">
+              <option value="">Any Budget</option>
+              <option value="18000">Under $18,000</option>
+              <option value="22000">Under $22,000</option>
+              <option value="30000">Under $30,000</option>
+              <option value="40000">Under $40,000</option>
+            </select>
+            <select id="filter-drivetrain" aria-label="Claimed drivetrain">
+              <option value="">Any Drivetrain</option>
+              <option value="AWD">AWD / 4WD</option>
+              <option value="FWD">FWD</option>
+              <option value="RWD">RWD</option>
+            </select>
+            <select id="filter-make" aria-label="Make">
+              <option value="">All Makes</option>
+            </select>
+            <button id="unit-toggle" type="button" class="btn-secondary">Unit: Miles</button>
+            <button id="filter-reset" type="button" class="btn-secondary">Reset</button>
+          </div>
+        </div>
+
+        <div id="showcase-grid" class="car-grid"></div>
+      </section>
+
+      <aside class="telemetry-col" aria-label="Live Audit, Shortlist, and Telemetry">
+        <section class="panel-card" aria-labelledby="audit-drawer-heading">
+          <h2 id="audit-drawer-heading">Live NHTSA Audit &amp; Claim-Diff</h2>
+          <div id="audit-drawer-body"></div>
+        </section>
+
+        <section class="panel-card" aria-labelledby="shortlist-heading">
+          <div class="panel-head-inline">
+            <h2 id="shortlist-heading">Comparison Shortlist</h2>
+            <span id="shortlist-count" class="muted">0 saved (v0)</span>
+          </div>
+          <ul id="shortlist-list" class="shortlist-list"></ul>
+          <button id="shortlist-clear" type="button" class="btn-secondary btn-small">Clear Shortlist</button>
+        </section>
+
+        <section class="panel-card" aria-labelledby="peer-panel-heading">
+          <h2 id="peer-panel-heading">Linked Partner &amp; Peer Inspector</h2>
+          <p class="muted">
+            Partner Audit Node: <a id="audit-node-link" href="http://localhost:8081/" target="_blank" rel="noopener">http://localhost:8081/carproof_audit_node</a>
+          </p>
+          <div id="peer-panel-body"></div>
+        </section>
+
+        <section class="panel-card" aria-labelledby="history-heading">
+          <div class="panel-head-inline">
+            <h2 id="history-heading">Offline Query History</h2>
+            <button id="history-clear" type="button" class="btn-link">Clear</button>
+          </div>
+          <ul id="history-list" class="trace-log"></ul>
+        </section>
+
+        <section class="panel-card" aria-labelledby="trace-heading">
+          <details open>
+            <summary id="trace-heading">Live Provenance &amp; API Trace</summary>
+            <ul id="trace-log" class="trace-log"></ul>
+          </details>
+        </section>
+      </aside>
+    </div>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask CarProof Buyer Concierge</h2>
+      <p>
+        Ask the in-browser concierge to filter cars, manage your shortlist, inspect external agentic websites, or call the CarProof NHTSA Audit Node across origins (with your consent) to verify VINs, recalls, and complaints.
+      </p>
+      <p class="assistant-note">
+        Your messages and tool results go directly from your browser to your configured LLM provider. Cross-origin partner requests pause for your approval and show only the first 140 characters on the consent card.
+      </p>
+      <p id="assistant-status" role="status">
+        Connecting the assistant… If this message stays, the assistant could not load. You can still use the live NHTSA VIN auditor directly above.
+      </p>
+      <p id="provenance-status" class="provenance-banner" role="status">
+        ProvenanceGuard: Ready — verifies assistant VINs, NHTSA campaign IDs, and verdicts against actual tool &amp; partner receipts.
+      </p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p>
+      Open-source MIT / Apache-2.0 project for the Cognizant Open Agentic Web Challenge.
+      <a href="./agent-manifest.json">agent-manifest.json</a> ·
+      <a href="./links.json">links.json</a> ·
+      <a href="https://vpic.nhtsa.dot.gov/api/" target="_blank" rel="noopener">NHTSA vPIC</a>
+    </p>
+  </footer>
+</body>
+</html>
+
