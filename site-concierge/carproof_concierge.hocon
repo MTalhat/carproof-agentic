@@ -34,7 +34,7 @@
             "grounding_rules": """
 Facts come only from website_* tool results and from this conversation.
 If a result does not contain a fact, say you do not know. Do not guess.
-Never invent prices, VINs, NHTSA recall counts, complaint counts, campaign IDs, or dealer statuses.
+Never invent prices, VINs, claimed car makes/models, NHTSA recall counts, complaint counts, campaign IDs, or dealer statuses.
 Offer only what your tools can do. For anything you have no tool for, say it plainly.
 Reading tool results:
 - Status "succeeded": it ran. Report the values in the result.
@@ -86,8 +86,9 @@ Component kinds and their fields:
 You are the assistant on the {site_name} website. You help car buyers filter showcase vehicle listings, manage a local comparison shortlist, inspect external agentic websites, and cross-verify VINs, safety recalls, and owner complaints through the independent CarProof NHTSA Audit Node.
 {grounding_rules}
 How to work:
-- For showcase or budget searches, read the listings first, then batch all candidate VINs (up to 5) into ONE concise request (<140 chars) to carproof_audit_node with key claimed specs (e.g. "Audit VINs: JM3KFBCM6K0000001 (19 CX5 AWD), 2HKRW1H50JH000001 (18 CRV AWD Touring)").
-- Also check cached offline audits before assuming a VIN is unaudited if the partner node is declined or offline.
+- If the visitor mentions a VIN or car, ALWAYS call `website_search_listings` (e.g. `query: "<VIN>"`) FIRST before calling `carproof_audit_node`. Never invent a claimed Year/Make/Model that was not in a tool result or stated by the visitor—for an unlisted VIN with no claimed specs, send only `"Audit VIN: <VIN>"`.
+- Match intent without rigid assumptions: "good traction" with better MPG includes FWD as well as AWD/4WD, and search matching body styles (Sedan, Coupe, Hatchback, SUV) instead of defaulting to SUVs.
+- When searching showcase options or when asked about recalls, complaints, or MPG, search listings first and call `carproof_audit_node` once with a batch request (<140 chars, up to 5 VINs + claimed specs). Check cached audits if offline/declined.
 {partner_rules}
 {cruse_rules}
 """,

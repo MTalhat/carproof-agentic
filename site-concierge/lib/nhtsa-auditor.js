@@ -141,18 +141,30 @@ export class NhtsaAuditor {
       const models = asArray(menuJson?.menuItem);
       if (!models.length) return null;
 
+      const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
       const baseModel = decoded.model.toLowerCase();
-      const candidates = models.filter((m) => String(m.value || "").toLowerCase().includes(baseModel));
+      const rawNorm = norm(decoded.model);
+      const makeNorm = norm(decoded.make);
+      const shortNorm = makeNorm && rawNorm.startsWith(makeNorm) ? rawNorm.slice(makeNorm.length) : "";
+      const shortRe = shortNorm ? new RegExp(`^${shortNorm}(?:\\b|\\s|$)`) : null;
+      const candidates = models.filter((m) => {
+        const rawVal = String(m.value || "").toLowerCase().trim();
+        const valNorm = norm(rawVal);
+        return rawVal.includes(baseModel) || (rawNorm && valNorm.includes(rawNorm)) || (shortRe && shortRe.test(rawVal));
+      });
       if (!candidates.length) return null;
 
       const normDrive = ClaimDiffEngine.normalizeDrivetrain(decoded.drivetrain);
+      const isHatch = /hatch|liftback|5-door|5 door/i.test(String(decoded.bodyClass || ""));
+      const driveMatch = (val) => {
+        if (normDrive === "AWD/4WD") return /\b(4WD|AWD)\b/i.test(val);
+        if (normDrive === "FWD/2WD" || normDrive === "RWD") return /\b(2WD|FWD|RWD)\b/i.test(val);
+        return false;
+      };
       const bestModel =
-        candidates.find((m) => {
-          const val = String(m.value || "");
-          if (normDrive === "AWD/4WD") return /\b(4WD|AWD)\b/i.test(val);
-          if (normDrive === "FWD/2WD" || normDrive === "RWD") return /\b(2WD|FWD|RWD)\b/i.test(val);
-          return false;
-        }) || candidates[0];
+        (isHatch ? candidates.find((m) => driveMatch(String(m.value || "")) && /5-door|hatch/i.test(String(m.value || ""))) : null) ||
+        candidates.find((m) => driveMatch(String(m.value || ""))) ||
+        candidates[0];
 
       const optsUrl = `https://www.fueleconomy.gov/ws/rest/vehicle/menu/options?year=${encodeURIComponent(decoded.year)}&make=${encodeURIComponent(decoded.make)}&model=${encodeURIComponent(bestModel.value)}`;
       const optsResp = await fetchImpl(optsUrl, { headers: hdr });
